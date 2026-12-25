@@ -12,6 +12,7 @@ app = Flask(__name__, static_folder="../frontend/dist", static_url_path="")
 @app.get("/")
 def index():
     return app.send_static_file("index.html")
+
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 MODEL = "gemini-3.5-flash-lite"
 SYSTEM_PROMPT = "You are a helpful, concise assistant."
